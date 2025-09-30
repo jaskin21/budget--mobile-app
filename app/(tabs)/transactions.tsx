@@ -27,7 +27,9 @@ export default function TransactionsScreen() {
 
             {/* Transaction List */}
             <FlatList
-                data={transactions}
+                data={[...transactions].sort(
+                    ( a, b ) => new Date( b.date ).getTime() - new Date( a.date ).getTime()
+                )}
                 keyExtractor={( item ) => item.id}
                 renderItem={( { item } ) => (
                     <View style={styles.txItem}>

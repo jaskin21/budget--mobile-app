@@ -1,20 +1,36 @@
 import InitialAvatar from "@/components/profile/InitialAvatar";
+import { useAuthStore } from "@/store/useAuthStore";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+const generateUsername = () => {
+    const adjectives = ["Cool", "Fast", "Happy", "Lazy", "Smart", "Silent", "Brave"];
+    const animals = ["Tiger", "Panda", "Eagle", "Shark", "Lion", "Wolf", "Fox"];
+    const randomNumber = Math.floor( Math.random() * 1000 );
+
+    const adj = adjectives[Math.floor( Math.random() * adjectives.length )];
+    const animal = animals[Math.floor( Math.random() * animals.length )];
+
+    return `${adj}${animal}${randomNumber}`;
+};
+
+
 export default function ProfileScreen() {
+    const { user } = useAuthStore();
+    const logout = useAuthStore( ( s ) => s.logout );
+
     return (
         <View style={styles.container}>
             {/* Profile Avatar */}
-            <InitialAvatar username="renz jaskinn" />
+            <InitialAvatar username={user ? user.username : 'Renz Jaskin'} />
 
             {/* Name */}
-            <Text style={styles.name}>Jaskin Renz</Text>
-            <Text style={styles.username}>@jaskin</Text>
+            <Text style={styles.name}>{user?.username}</Text>
+            <Text style={styles.username}>@{generateUsername()}</Text>
 
             {/* Bio */}
             <Text style={styles.bio}>
-                Fullstack Developer • React Native | Node.js | AWS
+                {user?.bio || "This user has no bio."}
             </Text>
 
             {/* Actions */}
@@ -22,7 +38,7 @@ export default function ProfileScreen() {
                 <TouchableOpacity style={[styles.btn, styles.editBtn]}>
                     <Text style={styles.btnText}>Edit Profile</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.btn, styles.logoutBtn]}>
+                <TouchableOpacity onPress={logout} style={[styles.btn, styles.logoutBtn]}>
                     <Text style={styles.btnText}>Log Out</Text>
                 </TouchableOpacity>
             </View>

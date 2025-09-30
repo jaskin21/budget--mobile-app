@@ -21,7 +21,7 @@ export default function HomeScreen() {
   const expenses = useBudgetStore( ( state ) => state.expenses() );
   const total = useBudgetStore( ( state ) => state.total() );
 
-  const [activeTab, setActiveTab] = useState<"expenses" | "income">( "expenses" );
+  const [activeTab, setActiveTab] = useState<"expenses" | "income">( "income" );
 
   // ✅ Group by category
   const groupByCategory = ( type: "income" | "expense" ) => {
@@ -91,19 +91,7 @@ export default function HomeScreen() {
 
       {/* Tabs */}
       <View style={styles.tabs}>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === "expenses" && styles.activeTab]}
-          onPress={() => setActiveTab( "expenses" )}
-        >
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === "expenses" && styles.activeTabText,
-            ]}
-          >
-            Expenses
-          </Text>
-        </TouchableOpacity>
+       
         <TouchableOpacity
           style={[styles.tab, activeTab === "income" && styles.activeTab]}
           onPress={() => setActiveTab( "income" )}
@@ -115,6 +103,19 @@ export default function HomeScreen() {
             ]}
           >
             Income
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === "expenses" && styles.activeTab]}
+          onPress={() => setActiveTab( "expenses" )}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === "expenses" && styles.activeTabText,
+            ]}
+          >
+            Expenses
           </Text>
         </TouchableOpacity>
       </View>

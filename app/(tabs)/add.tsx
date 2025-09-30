@@ -30,7 +30,7 @@ const categories: { name: string; icon: IconName }[] = [
 export default function AddTransactionScreen() {
     const { addTransaction } = useBudgetStore();
 
-    const [type, setType] = useState<"income" | "expense">( "expense" );
+    const [type, setType] = useState<"income" | "expense">( "income" );
     const [title, setTitle] = useState( "" );
     const [desc, setDesc] = useState( "" );
     const [amount, setAmount] = useState( "" );
@@ -127,8 +127,8 @@ export default function AddTransactionScreen() {
                         style={styles.catPicker}
                         onPress={() => setShowModal( true )}
                     >
-                        <Text style={{ color: "#fff" }}>
-                            {category ? `Category: ${category}` : "Select Category"}
+                        <Text style={{ color: "#fff", fontSize: 16 }}>
+                            {category ? `${category}` : "Select Category"}
                         </Text>
                     </TouchableOpacity>
                 </ScrollView>
