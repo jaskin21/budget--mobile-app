@@ -1,76 +1,85 @@
-import { useBudgetStore } from "@/store/useBudgetStore";
+import InitialAvatar from "@/components/profile/InitialAvatar";
 import React from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function TransactionsScreen() {
-    const { transactions, total } = useBudgetStore();
-
+export default function ProfileScreen() {
     return (
         <View style={styles.container}>
-            {/* Total */}
-            <View style={styles.totalBox}>
-                <Text style={styles.totalLabel}>Total Balance</Text>
-                <Text
-                    style={[
-                        styles.totalValue,
-                        { color: total() >= 0 ? "green" : "red" },
-                    ]}
-                >
-                    {total().toFixed( 2 )}
-                </Text>
-            </View>
+            {/* Profile Avatar */}
+            <InitialAvatar username="renz jaskinn" />
 
-            {/* Transaction List */}
-            <FlatList
-                data={transactions}
-                keyExtractor={( item ) => item.id}
-                renderItem={( { item } ) => (
-                    <View style={styles.txItem}>
-                        <View>
-                            <Text style={styles.txTitle}>{item.title}</Text>
-                            <Text style={styles.txDesc}>
-                                {item.category} • {new Date( item.date ).toLocaleDateString()}
-                            </Text>
-                            {item.description ? (
-                                <Text style={styles.txDesc}>{item.description}</Text>
-                            ) : null}
-                        </View>
-                        <Text
-                            style={[
-                                styles.txAmount,
-                                { color: item.type === "income" ? "green" : "red" },
-                            ]}
-                        >
-                            {item.type === "income" ? "+" : "-"}₱{Math.abs( item.amount )}
-                        </Text>
-                    </View>
-                )}
-            />
+            {/* Name */}
+            <Text style={styles.name}>Jaskin Renz</Text>
+            <Text style={styles.username}>@jaskin</Text>
+
+            {/* Bio */}
+            <Text style={styles.bio}>
+                Fullstack Developer • React Native | Node.js | AWS
+            </Text>
+
+            {/* Actions */}
+            <View style={styles.actions}>
+                <TouchableOpacity style={[styles.btn, styles.editBtn]}>
+                    <Text style={styles.btnText}>Edit Profile</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.btn, styles.logoutBtn]}>
+                    <Text style={styles.btnText}>Log Out</Text>
+                </TouchableOpacity>
+            </View>
         </View>
     );
 }
 
 const styles = StyleSheet.create( {
-    container: { flex: 1, padding: 20, backgroundColor: "#2D2D30", paddingTop: 100 },
-    totalBox: {
-        marginBottom: 20,
-        padding: 15,
+    container: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 20,
+        backgroundColor: "#2D2D30", // Dark background
+    },
+    avatar: {
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        marginBottom: 15,
+        borderWidth: 3,
+        borderColor: "#1E90FF", // Blue border around avatar
+    },
+    name: {
+        fontSize: 22,
+        fontWeight: "bold",
+        color: "#fff",
+    },
+    username: {
+        fontSize: 16,
+        color: "#aaa",
+        marginBottom: 10,
+    },
+    bio: {
+        fontSize: 14,
+        color: "#ccc",
+        textAlign: "center",
+        marginBottom: 30,
+    },
+    actions: {
+        width: "100%",
+        gap: 12,
+    },
+    btn: {
+        padding: 16,
         borderRadius: 10,
-        backgroundColor: "#f2f2f2",
         alignItems: "center",
     },
-    totalLabel: { fontSize: 16, color: "#444" },
-    totalValue: { fontSize: 24, fontWeight: "bold" },
-    txItem: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        padding: 12,
-        marginBottom: 8,
-        backgroundColor: "#fff",
-        borderRadius: 8,
-        elevation: 2,
+    editBtn: {
+        backgroundColor: "#1E90FF", // Blue
     },
-    txTitle: { fontSize: 16, fontWeight: "bold" },
-    txDesc: { fontSize: 12, color: "#666" },
-    txAmount: { fontSize: 16, fontWeight: "bold" },
+    logoutBtn: {
+        backgroundColor: "#E74C3C", // Red
+    },
+    btnText: {
+        color: "#fff",
+        fontSize: 16,
+        fontWeight: "bold",
+    },
 } );

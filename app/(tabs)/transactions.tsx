@@ -3,9 +3,9 @@ import React from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function TransactionsScreen() {
-    const transactions = useBudgetStore((s) => s.transactions);
+    const transactions = useBudgetStore( ( s ) => s.transactions );
     const total = useBudgetStore( ( state ) => state.total() );
-    
+
 
     return (
         <View style={styles.container}>
@@ -18,7 +18,10 @@ export default function TransactionsScreen() {
                         { color: total >= 0 ? "green" : "red" },
                     ]}
                 >
-                    {total.toFixed( 2 )}
+                    ₱{( Math.abs( total ).toLocaleString( "en-PH", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    } ) )}
                 </Text>
             </View>
 
@@ -43,17 +46,22 @@ export default function TransactionsScreen() {
                                 { color: item.type === "income" ? "green" : "red" },
                             ]}
                         >
-                            {item.type === "income" ? "+" : "-"}₱{Math.abs( item.amount )}
+                            {item.type === "income" ? "+" : "-"}₱
+                            {Math.abs( item.amount ).toLocaleString( "en-PH", {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                            } )}
                         </Text>
                     </View>
                 )}
             />
+
         </View>
     );
 }
 
 const styles = StyleSheet.create( {
-    container: { flex: 1, padding: 20,  backgroundColor: "#2D2D30", paddingTop: 100 },
+    container: { flex: 1, padding: 20, backgroundColor: "#2D2D30", paddingTop: 100 },
     totalBox: {
         marginBottom: 20,
         padding: 15,
